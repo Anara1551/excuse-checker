@@ -1,0 +1,30 @@
+name: Build EXE
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.11
+
+      - name: Install dependencies
+        run: |
+          pip install pyinstaller pandas PyQt6 xlsxwriter openpyxl
+
+      - name: Build EXE
+        run: |
+          pyinstaller --onefile --windowed --name "Excuse Checker PRO" --collect-all PyQt6 excuse_checker.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Excuse Checker PRO
+          path: dist/*.exe
